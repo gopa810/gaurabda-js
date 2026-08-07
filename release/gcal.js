@@ -1001,6 +1001,10 @@ class TCountry {
         this.FirstDayOfWeek = 0;
     }
 
+    get ISOCode() {
+        return this.abbreviatedName;
+    }
+
 	static modified(value) {
         if (value == undefined) {
             return TCountry_modified;
@@ -1090,6 +1094,15 @@ class TCountry {
     static FindCountryByName(name) {
         for(var c of TCountry_gcountries) {
             if (c.name == name) {
+                return c;
+            }
+        }
+        return null;
+    }
+
+    static FindCountryByISOCode(code) {
+        for(var c of TCountry_gcountries) {
+            if (c.abbreviatedName == code) {
                 return c;
             }
         }
@@ -4285,17 +4298,17 @@ class GCLocation {
     get TimeZone() {
       if (this.p_timezone != null) 
         return this.p_timezone;
-      this.p_timezone = TTimeZone.FindTimeZoneByName(p_timezonename);
+      this.p_timezone = TTimeZone.FindTimeZoneByName(this.p_timezonename);
       return this.p_timezone;
     }
 
     set TimeZone(value) {
       this.p_timezone = value;
-      this.p_timezonename = p_timezone.Name;
+      this.p_timezonename = this.p_timezone.Name;
     }
 
     get CountryCode() {
-      if (Country != null) return Country.ISOCode;
+      if (this.Country != null) return this.Country.ISOCode;
       return "";
     };
 
@@ -11833,7 +11846,7 @@ class GCHourTime
 	get TithiElapse()
 	{
 		var d = GCMath.putIn360(this.longitudeMoon - this.longitude - 180.0) / 12.0;
-		return (d - Math.Floor(d)) * 100.0;
+		return (d - Math.floor(d)) * 100.0;
 	}
 
 	get Paksa()
@@ -11852,7 +11865,7 @@ class GCHourTime
 	{
 		var d = GCMath.putIn360(this.longitudeMoon - this.Ayanamsa);
 		d = (d * 3.0) / 40.0;
-		return (d - Math.Floor(d)) * 100.0;
+		return (d - Math.floor(d)) * 100.0;
 	}
 
 	get NaksatraPada()
@@ -11872,7 +11885,7 @@ class GCHourTime
 	{
 		var d = GCMath.putIn360(this.longitudeMoon + this.longitude - 2 * this.Ayanamsa);
 		d = (d * 3.0) / 40.0;
-		return (d - Math.Floor(d)) * 100.0;
+		return (d - Math.floor(d)) * 100.0;
 	}
 
 	get RasiOfSun()
@@ -17689,7 +17702,7 @@ class TResultCalendar
 									A[0].AddEvent(DisplayPriorities.PRIO_SUN, GCDS.CAL_ECLIPSE, text)
 								}
 							}
-							console.log('Timezone offset x:', A[0])	
+							// console.log('Timezone offset x:', A[0])	
 						}
 					}
 
